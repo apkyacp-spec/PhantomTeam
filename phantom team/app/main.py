@@ -2,6 +2,7 @@ import asyncio
 import logging
 
 from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
 from aiogram.fsm.storage.redis import RedisStorage
 from aiogram.types import BotCommand
 from redis.asyncio import Redis
@@ -56,7 +57,7 @@ async def main() -> None:
     dp.include_router(admin_inline_router)
     dp.include_router(onboarding_router)
 
-    bot = Bot(token=settings.bot_token, parse_mode="HTML")
+    bot = Bot(token=settings.bot_token, default=DefaultBotProperties(parse_mode="HTML"))
     await init_models()
     await on_startup(bot)
     await dp.start_polling(bot)
