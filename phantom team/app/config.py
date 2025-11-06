@@ -7,6 +7,7 @@ class Settings(BaseModel):
     admins_chat_id: int | None = None
 
     admin_password_hash: str
+    admin_password_plain: str | None = None
     admin_session_ttl_seconds: int = 3600
     admin_max_attempts: int = 3
     admin_lock_minutes: int = 10
@@ -29,6 +30,7 @@ class Settings(BaseModel):
             bot_token=os.getenv("BOT_TOKEN", ""),
             admins_chat_id=int(os.getenv("ADMINS_CHAT_ID", "0")) or None,
             admin_password_hash=os.getenv("ADMIN_PASSWORD_HASH", ""),
+            admin_password_plain=os.getenv("ADMIN_PASSWORD_PLAIN"),
             admin_session_ttl_seconds=int(os.getenv("ADMIN_SESSION_TTL_SECONDS", "3600")),
             admin_max_attempts=int(os.getenv("ADMIN_MAX_ATTEMPTS", "3")),
             admin_lock_minutes=int(os.getenv("ADMIN_LOCK_MINUTES", "10")),

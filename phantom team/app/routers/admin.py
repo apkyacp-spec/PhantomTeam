@@ -8,7 +8,7 @@ from sqlalchemy import select, update
 from sqlalchemy.sql import func
 
 from app.config import settings
-from app.security.auth import verify_password_hash
+from app.security.auth import verify_admin_secret
 from app.db.base import get_session
 from app.db.models import Application, AuditLog, Admin, Blacklist
 from app.security.crypto import decrypt_text
@@ -46,11 +46,11 @@ async def admin_cmd(message: Message, state: FSMContext):
 
 @router.message(AdminLogin.waiting_password)
 async def admin_password(message: Message, state: FSMContext):
-    if not settings.admin_password_hash:
+    if not (settings.admin_password_hash or settings.admin_password_plain):
         await message.answer("Пароль администратора не настроен.")
         await state.clear()
         return
-    if verify_password_hash(message.text, settings.admin_password_hash):
+    if verify_admin_secret(message.text, settings.admin_password_hash, settings.admin_password_plain):
         redis = await _get_redis()
         key = REDIS_KEY_FMT.format(tg_id=message.from_user.id)
         await redis.set(key, "1", ex=settings.admin_session_ttl_seconds)
